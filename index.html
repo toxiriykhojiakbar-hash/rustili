@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Sayt</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- DaisyUI -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.24/dist/full.min.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 min-h-screen flex items-center justify-center p-4">
+
+  <div class="card w-full max-w-md bg-base-100 shadow-2xl p-6">
+    <h1 class="text-xl sm:text-2xl font-bold text-center mb-4">
+      📝 Бессоюзные сложные предложения
+    </h1>
+
+    <div class="divider">Учащиеся</div>
+  <ul class="list-disc list-inside text-center mb-4 text-sm sm:text-base">
+    <li>Тохирий Ходжиакбар</li>
+    <li>Абдуллаева Асаль</li>
+    <li>Хафизова Аделина</li>
+    <li>Юсупова Лазиза</li>
+    <li>Мирусмонов Мирфаез</li>
+  </ul>
+
+    <div id="quiz-container">
+      <h2 id="question" class="text-base sm:text-lg font-semibold mb-4 text-center"></h2>
+
+      <div class="flex flex-col gap-3">
+        <button id="option1" class="btn btn-primary transition transform hover:scale-105"></button>
+        <button id="option2" class="btn btn-secondary transition transform hover:scale-105"></button>
+      </div>
+
+      <div id="result" class="mt-4 text-center font-bold text-lg"></div>
+
+      <button id="restartBtn" class="btn btn-accent mt-4 w-full hidden">
+        🔄 Начать заново
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { 
+        question: "1. Является ли предложение «Солнце зашло — наступила темнота» бессоюзным сложным?", 
+        options: ["Да, это бессоюзное сложное предложение.", "Нет, это простое предложение с однородными сказуемыми."], 
+        correct: 0 
+      },
+      { 
+        question: "2. Сколько грамматических основ в предложении «Подул ветер — листья зашумели»?", 
+        options: ["В предложении одна грамматическая основа.", "В предложении две грамматические основы."], 
+        correct: 1 
+      },
+      { 
+        question: "3. Какое значение выражает тире в предложении «Прозвенел звонок — начался урок»?", 
+        options: ["Тире выражает значение противопоставления.", "Тире выражает значение последовательности событий."], 
+        correct: 1 
+      },
+      { 
+        question: "4. Нужно ли ставить запятую в предложении «Солнце скрылось за тучами небо потемнело»?", 
+        options: ["Нет, запятая здесь не ставится.", "Да, между частями нужна запятая."], 
+        correct: 1 
+      },
+      { 
+        question: "5. Является ли предложение «Я посмотрел в окно: начинался дождь» бессоюзным сложным?", 
+        options: ["Нет, это предложение с прямой речью.", "Да, это бессоюзное сложное предложение."], 
+        correct: 1 
+      },
+      { 
+        question: "6. Какое значение имеет двоеточие в предложении «Я понял одно: спорить бесполезно»?", 
+        options: ["Двоеточие указывает на пояснение.", "Двоеточие указывает на быструю смену событий."], 
+        correct: 0 
+      },
+      { 
+        question: "7. Можно ли заменить тире союзом «и» в предложении «Наступила весна — прилетели птицы»?", 
+        options: ["Нет, союз «и» здесь использовать нельзя.", "Да, тире можно заменить союзом «и»."], 
+        correct: 1 
+      },
+      { 
+        question: "8. Является ли предложение «Стемнело, пошёл дождь» бессоюзным сложным?", 
+        options: ["Да, это бессоюзное сложное предложение.", "Нет, это простое предложение."], 
+        correct: 0 
+      },
+      { 
+        question: "9. Какое значение имеет тире в предложении «Не хочешь учиться — будешь работать»?", 
+        options: ["Тире выражает перечисление.", "Тире выражает условие."], 
+        correct: 1 
+      },
+      { 
+        question: "10. Правильно ли расставлены знаки препинания в предложении «Я оглянулся — никого не было»?", 
+        options: ["Да, знаки препинания расставлены правильно.", "Нет, здесь нужна запятая вместо тире."], 
+        correct: 0 
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const option1 = document.getElementById("option1");
+    const option2 = document.getElementById("option2");
+    const result = document.getElementById("result");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      questionEl.textContent = q.question;
+      option1.textContent = q.options[0];
+      option2.textContent = q.options[1];
+      result.textContent = "";
+    }
+
+    function checkAnswer(index) {
+      if (index === questions[currentQuestion].correct) {
+        result.textContent = "✅ Ответ правильный!";
+        result.className = "mt-4 text-center font-bold text-lg text-green-600";
+        score++;
+      } else {
+        result.textContent = "❌ Неправильно!";
+        result.className = "mt-4 text-center font-bold text-lg text-red-600";
+      }
+
+      setTimeout(() => {
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+          loadQuestion();
+        } else {
+          showFinalResult();
+        }
+      }, 1000);
+    }
+
+    function showFinalResult() {
+      questionEl.textContent = "🎉 Тест завершён!";
+      option1.style.display = "none";
+      option2.style.display = "none";
+      result.textContent = `Ваш результат: ${score} из ${questions.length}`;
+      result.className = "mt-4 text-center font-bold text-lg text-blue-600";
+      restartBtn.classList.remove("hidden");
+    }
+
+    restartBtn.addEventListener("click", () => {
+      currentQuestion = 0;
+      score = 0;
+      option1.style.display = "block";
+      option2.style.display = "block";
+      restartBtn.classList.add("hidden");
+      loadQuestion();
+    });
+
+    option1.addEventListener("click", () => checkAnswer(0));
+    option2.addEventListener("click", () => checkAnswer(1));
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>
